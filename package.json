@@ -1,0 +1,16 @@
+{
+  "name": "jobtracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "scrape": "node server.js --scrape-once",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.5.2",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3"
+  }
+}

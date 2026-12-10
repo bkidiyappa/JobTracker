@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobTracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>JobTracker</h1>
+        <p class="lede" id="summary">Loading saved jobs…</p>
+      </div>
+      <div class="top-right">
+        <p class="schedule" id="schedule-note"></p>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/" aria-current="page">Jobs</a>
+          <a href="/admin.html">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="panel">
+      <form id="fetch-form">
+        <div class="fields">
+          <label>
+            Location
+            <input id="location" name="location" required />
+          </label>
+          <label>
+            Posted within (days)
+            <input id="hours-old" name="hoursOldDays" type="number" min="1" max="30" />
+          </label>
+          <label>
+            Results per search
+            <input id="results" name="resultsWanted" type="number" min="1" max="1000" />
+          </label>
+          <label>
+            Experience more than (years)
+            <input id="min-experience" name="minExperience" type="number" min="0" max="40" value="0" title="If experience_range is empty, the listing is kept. If a range is set, it must be above this number. 0 turns this off." />
+          </label>
+          <label>
+            Daily fetch
+            <input id="daily-at" name="dailyAt" type="time" />
+          </label>
+        </div>
+        <button id="edit-terms" type="button" class="ghost edit-terms">Edit Search Terms</button>
+        <div class="terms-wrap">
+          <table class="terms-table">
+            <thead>
+              <tr>
+                <th>Search term</th>
+                <th>Fetch</th>
+                <th>Last fetch</th>
+              </tr>
+            </thead>
+            <tbody id="term-rows"></tbody>
+          </table>
+        </div>
+        <fieldset>
+          <legend>Portals</legend>
+          <div id="portals" class="portals"></div>
+        </fieldset>
+        <div class="actions">
+          <label class="check">
+            <input id="schedule-enabled" type="checkbox" />
+            Run this fetch every day at the time above (India time), while this app is open
+          </label>
+          <div class="fetch-wrap">
+            <div class="fetch-buttons">
+              <button id="fetch" type="submit">Fetch jobs</button>
+              <button id="stop-fetch" type="button" hidden>Stop</button>
+            </div>
+            <div id="fetch-progress" class="fetch-progress" hidden>
+              <p id="fetch-progress-label">Fetch in progress...</p>
+              <div class="progress-track" role="progressbar" aria-label="Fetch in progress">
+                <div class="progress-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul id="fetch-log" class="fetch-log" hidden></ul>
+        <p id="fetch-status" class="status-line" role="status"></p>
+      </form>
+    </section>
+
+    <section class="list-head no-print">
+      <input id="filter-text" type="search" placeholder="Filter by title or company" />
+      <select id="filter-site" aria-label="Filter by portal"></select>
+      <select id="filter-status" aria-label="Filter by application status"></select>
+      <label>
+        Posted from
+        <input id="posted-from" type="date" />
+      </label>
+      <label>
+        Posted to
+        <input id="posted-to" type="date" />
+      </label>
+      <label>
+        Sort
+        <select id="sort-posted" aria-label="Sort by posted date">
+          <option value="newest">Posted, newest first</option>
+          <option value="oldest">Posted, oldest first</option>
+        </select>
+      </label>
+      <button id="export-pdf" type="button" class="ghost">Export PDF</button>
+    </section>
+
+    <p class="print-only print-title">Job listings</p>
+    <div class="table-wrap" id="jobs-table-wrap">
+      <table id="jobs-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Portal</th>
+            <th><button id="sort-posted-header" class="sort" type="button">Posted</button></th>
+            <th>Pay</th>
+            <th>Status</th>
+            <th class="no-print"></th>
+            <th class="print-only">Link</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" hidden>No jobs match these filters.</p>
+
+    <dialog id="terms-modal">
+      <form id="terms-form">
+        <h2>Edit search terms</h2>
+        <p class="lede">One search term per line.</p>
+        <textarea id="terms" rows="16" aria-label="Search terms, one per line"></textarea>
+        <p id="terms-error" class="status-line" role="status"></p>
+        <div class="modal-actions">
+          <button id="terms-cancel" type="button" class="ghost">Cancel</button>
+          <button id="terms-save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

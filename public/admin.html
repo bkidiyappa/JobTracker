@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin · JobTracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Admin</h1>
+        <p class="lede" id="admin-summary">Loading…</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/">Jobs</a>
+        <a href="/admin.html" aria-current="page">Admin</a>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <h2 class="section-title">Local data</h2>
+      <p class="lede">
+        Reset clears saved listings and fetch status on this machine. Search terms and schedule settings in
+        <code>config.json</code> are kept. A running fetch must be stopped first.
+      </p>
+      <ul id="admin-stats" class="admin-stats"></ul>
+      <fieldset class="reset-options">
+        <legend>What to clear</legend>
+        <label class="check"><input id="reset-jobs" type="checkbox" checked /> Saved jobs</label>
+        <label class="check"><input id="reset-removed" type="checkbox" checked /> Removed blocklist</label>
+        <label class="check"><input id="reset-terms" type="checkbox" checked /> Per-term fetch status</label>
+        <label class="check"><input id="reset-last-run" type="checkbox" checked /> Last-run summary</label>
+      </fieldset>
+      <div class="actions">
+        <button id="reset-data" type="button">Reset selected data</button>
+      </div>
+      <p id="admin-status" class="status-line" role="status"></p>
+    </section>
+
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>

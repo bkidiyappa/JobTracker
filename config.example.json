@@ -1,0 +1,19 @@
+{
+  "location": "Bengaluru",
+  "country": "India",
+  "resultsWanted": 40,
+  "hoursOldDays": 1,
+  "minExperience": 0,
+  "dailyAt": "08:00",
+  "scheduleEnabled": true,
+  "timezone": "Asia/Kolkata",
+  "searchTerms": [
+    "Head of Engineering",
+    "VP Engineering",
+    "Director Engineering"
+  ],
+  "sites": [
+    "naukri",
+    "linkedin"
+  ]
+}
