@@ -254,16 +254,12 @@ function renderRows() {
     remove.addEventListener("click", () => removeTrackedJob(job, remove));
     removeCell.append(remove);
 
-    const linkCell = document.createElement("td");
-    linkCell.className = "print-only";
-    linkCell.textContent = href || "";
-
     const statusLabel = document.createElement("span");
     statusLabel.className = "print-only status-print";
     statusLabel.textContent = STATUS_OPTIONS.find(([value]) => value === current)?.[1] || current;
     statusCell.append(statusLabel);
 
-    tr.append(title, company, location, portal, posted, salary, statusCell, removeCell, linkCell);
+    tr.append(title, company, location, portal, posted, salary, statusCell, removeCell);
     rows.append(tr);
   }
 }
