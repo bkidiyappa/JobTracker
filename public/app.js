@@ -215,6 +215,17 @@ function renderRows() {
 
     const company = document.createElement("td");
     company.textContent = job.company || "";
+    const people = Array.isArray(job.connections) ? job.connections : [];
+    if (people.length) {
+      tr.classList.add("has-connection");
+      const meta = document.createElement("span");
+      meta.className = "meta connection-note";
+      meta.textContent = people.length === 1 ? "1 connection" : `${people.length} connections`;
+      meta.title = people
+        .map((person) => (person.position ? `${person.name} — ${person.position}` : person.name))
+        .join("\n");
+      company.append(meta);
+    }
     const location = document.createElement("td");
     location.textContent = job.location || "";
     if (job.experience_range) {
@@ -500,11 +511,14 @@ function readForm() {
     hoursOldDays: Number(document.querySelector("#hours-old").value),
     minExperience: Number(document.querySelector("#min-experience").value) || 0,
     resultsWanted: Number(document.querySelector("#results").value),
-    dailyAt: document.querySelector("#daily-at").value,
-    scheduleEnabled: document.querySelector("#schedule-enabled").checked,
     searchTerms: [...(state.config?.searchTerms || [])],
-    sites: [...document.querySelectorAll("#portals input:checked")].map((input) => input.value),
+    sites: selectedSites(),
   };
+}
+
+function selectedSites() {
+  const picked = [...document.querySelectorAll("#portals input:checked")].map((input) => input.value);
+  return picked.length ? picked : [...(state.config?.sites || [])];
 }
 
 function fillForm(config) {
@@ -512,8 +526,6 @@ function fillForm(config) {
   document.querySelector("#hours-old").value = config.hoursOldDays || 1;
   document.querySelector("#min-experience").value = config.minExperience || 0;
   document.querySelector("#results").value = config.resultsWanted || 15;
-  document.querySelector("#daily-at").value = config.dailyAt || "08:00";
-  document.querySelector("#schedule-enabled").checked = config.scheduleEnabled !== false;
   const portals = document.querySelector("#portals");
   portals.replaceChildren();
   const selected = new Set(config.sites || []);
@@ -529,7 +541,25 @@ function fillForm(config) {
   }
 }
 
+function showAccount(me) {
+  const label = me.name && me.name !== me.email ? `${me.name} · ${me.email}` : me.email;
+  document.querySelector("#account").textContent = label;
+  document.querySelector("#sign-out").hidden = false;
+}
+
+document.querySelector("#sign-out").addEventListener("click", async () => {
+  await fetch("/api/logout", { method: "POST" });
+  location.replace("/login");
+});
+
 async function load() {
+  const meResponse = await fetch("/api/me");
+  if (meResponse.status === 401) {
+    location.replace("/login");
+    return;
+  }
+  if (!meResponse.ok) throw new Error("Could not load your account.");
+  showAccount(await meResponse.json());
   const [jobsResponse, configResponse, lastResponse, termResponse] = await Promise.all([
     fetch("/api/jobs"),
     fetch("/api/config"),
@@ -826,15 +856,21 @@ termRows.addEventListener("click", (event) => {
   runFetch([button.dataset.term], { save: false });
 });
 
-document.querySelector("#schedule-enabled").addEventListener("change", async () => {
-  const payload = readForm();
+document.querySelector("#portals").addEventListener("change", async () => {
+  const sites = [...document.querySelectorAll("#portals input:checked")].map((input) => input.value);
+  if (!sites.length) {
+    fillForm(state.config);
+    fetchStatus.textContent = "Select at least one portal.";
+    return;
+  }
   const response = await fetch("/api/config", {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ sites }),
   });
-  state.config = await response.json();
-  render();
+  if (!response.ok) return;
+  const body = await response.json();
+  state.config = { ...body, sitesAvailable: state.config?.sitesAvailable };
 });
 
 const experienceInput = document.querySelector("#min-experience");

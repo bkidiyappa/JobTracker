@@ -12,17 +12,64 @@
         <h1>Admin</h1>
         <p class="lede" id="admin-summary">Loading…</p>
       </div>
-      <nav class="site-nav" aria-label="Site">
-        <a href="/">Jobs</a>
-        <a href="/admin.html" aria-current="page">Admin</a>
-      </nav>
+      <div class="top-right">
+        <div class="account-bar">
+          <span id="account"></span>
+          <button id="sign-out" type="button" class="ghost" hidden>Sign out</button>
+        </div>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/">Jobs</a>
+          <a href="/admin.html" aria-current="page">Admin</a>
+        </nav>
+      </div>
     </header>
 
     <section class="panel">
-      <h2 class="section-title">Local data</h2>
+      <h2 class="section-title">Portals and daily run</h2>
       <p class="lede">
-        Reset clears saved listings and fetch status on this machine. Search terms and schedule settings in
-        <code>config.json</code> are kept. A running fetch must be stopped first.
+        These portals are used only by your scheduled daily run. On the Jobs page, choose portals for a fetch you start yourself. Each account keeps both settings separate.
+      </p>
+      <form id="run-settings">
+        <label class="daily-field">
+          Daily fetch
+          <input id="daily-at" name="dailyAt" type="time" />
+        </label>
+        <fieldset>
+          <legend>Portals for the daily run</legend>
+          <div id="portals" class="portals"></div>
+        </fieldset>
+        <label class="check schedule-check">
+          <input id="schedule-enabled" type="checkbox" />
+          Run this fetch every day at the time above (India time), while this app is open
+        </label>
+        <div class="actions">
+          <button id="save-run" type="submit" disabled>Save</button>
+        </div>
+        <p id="run-status" class="status-line" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel people-panel">
+      <h2 class="section-title">LinkedIn connections</h2>
+      <p class="lede">
+        Upload the Connections.csv from LinkedIn (Settings → Data privacy → Get a copy of your data → Connections).
+        Jobs at a company where you have a 1st-degree connection are highlighted in purple on the Jobs page.
+        The file is stored only with your account.
+      </p>
+      <p id="connections-summary" class="status-line">Loading…</p>
+      <div class="actions">
+        <input id="connections-file" type="file" accept=".csv,text/csv" />
+        <button id="connections-upload" type="button">Upload</button>
+        <button id="connections-remove" type="button" class="ghost" hidden>Remove file</button>
+      </div>
+      <p id="connections-status" class="status-line" role="status"></p>
+    </section>
+
+    <section class="panel people-panel">
+      <h2 class="section-title">Your data</h2>
+      <p class="lede">
+        This clears your saved listings and fetch status. Your search terms and schedule stay.
+        Stop a running fetch first.
       </p>
       <ul id="admin-stats" class="admin-stats"></ul>
       <fieldset class="reset-options">
@@ -36,6 +83,26 @@
         <button id="reset-data" type="button">Reset selected data</button>
       </div>
       <p id="admin-status" class="status-line" role="status"></p>
+    </section>
+
+    <section class="panel people-panel" id="people-panel" hidden>
+      <h2 class="section-title">People</h2>
+      <p class="lede">Each person keeps their own searches, jobs, and settings. This list only changes who can sign in. It does not show or edit anyone else’s data.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Last login</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="people-rows"></tbody>
+        </table>
+      </div>
+      <p id="people-status" class="status-line" role="status"></p>
     </section>
 
     <script type="module" src="/admin.js"></script>

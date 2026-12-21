@@ -27,3 +27,10 @@ test("the experience filter is stored with the other fetch settings", () => {
   assert.equal(clean.minExperience, 12);
   assert.equal(sanitizeConfig({ minExperience: 0 }).minExperience, 0);
 });
+
+test("a manual fetch and the daily run keep separate portal lists", () => {
+  const clean = sanitizeConfig({ sites: ["linkedin"], scheduleSites: ["naukri"] });
+  assert.deepEqual(clean.sites, ["linkedin"]);
+  assert.deepEqual(clean.scheduleSites, ["naukri"]);
+  assert.deepEqual(sanitizeConfig({ sites: ["linkedin"] }).scheduleSites, ["linkedin"]);
+});

@@ -35,12 +35,20 @@ Crawl and track jobs from Naukri, LinkedIn, and other boards. One local app: web
 # from repo root
 pip install -e .
 copy config.example.json config.json   # Windows
+copy auth.example.json auth.json       # Windows
 # cp config.example.json config.json   # macOS / Linux
+# cp auth.example.json auth.json
 npm install
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) and sign in with Google.
+
+In `auth.json`, set `googleClientId`, `googleClientSecret`, and `adminEmails`. In the Google Cloud console, create an OAuth client (Web application) and add this redirect URI:
+
+`http://localhost:3000/auth/google/callback`
+
+Addresses in `adminEmails` become admins the first time they sign in. Everyone else gets their own jobs and settings.
 
 One-shot scrape without the UI:
 
@@ -50,7 +58,7 @@ npm run scrape
 
 ## Configuration
 
-Edit `config.json` (from `config.example.json`): location, portals, search terms, daily schedule, experience filter. The UI can edit most of these. `config.json` is gitignored.
+Each signed-in person has their own search terms, portals, schedule, and saved jobs. A new account starts empty. `config.json` is only the one-shot `npm run scrape` setup. `config.json` and `auth.json` are gitignored.
 
 ## Data (local only)
 
@@ -58,14 +66,13 @@ Under `data/` (gitignored):
 
 | File | Purpose |
 |------|---------|
-| `jobs.csv` | Saved listings and application status |
-| `removed.json` | Blocklist of removed jobs |
-| `term-status.json` | Per-term / per-portal last fetch |
-| `last-run.json` | Last fetch summary |
+| `users.json` | Google accounts and who is an admin |
+| `users/<id>/` | That person's jobs, blocklist, fetch status, and settings |
+| `jobs.csv` | Older list used only by `npm run scrape`, not by signed-in accounts |
 
 ## Admin
 
-Open **Admin** (top right) to clear selected local data. Search terms in `config.json` are kept. Stop any running fetch first.
+Open **Admin** (top right) to clear your own saved data. Admins also see every account, and can change roles, disable a person, or clear that person's saved jobs. Search terms are kept. Stop any running fetch first.
 
 ## Export PDF
 

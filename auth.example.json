@@ -1,0 +1,7 @@
+{
+  "googleClientId": "",
+  "googleClientSecret": "",
+  "sessionSecret": "",
+  "publicUrl": "http://localhost:3000",
+  "adminEmails": []
+}

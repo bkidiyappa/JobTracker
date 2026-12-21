@@ -14,6 +14,10 @@
       </div>
       <div class="top-right">
         <p class="schedule" id="schedule-note"></p>
+        <div class="account-bar">
+          <span id="account"></span>
+          <button id="sign-out" type="button" class="ghost" hidden>Sign out</button>
+        </div>
         <nav class="site-nav" aria-label="Site">
           <a href="/" aria-current="page">Jobs</a>
           <a href="/admin.html">Admin</a>
@@ -40,10 +44,6 @@
             Experience more than (years)
             <input id="min-experience" name="minExperience" type="number" min="0" max="40" value="0" title="If experience_range is empty, the listing is kept. If a range is set, it must be above this number. 0 turns this off." />
           </label>
-          <label>
-            Daily fetch
-            <input id="daily-at" name="dailyAt" type="time" />
-          </label>
         </div>
         <button id="edit-terms" type="button" class="ghost edit-terms">Edit Search Terms</button>
         <div class="terms-wrap">
@@ -59,14 +59,10 @@
           </table>
         </div>
         <fieldset>
-          <legend>Portals</legend>
+          <legend>Portals for this fetch</legend>
           <div id="portals" class="portals"></div>
         </fieldset>
         <div class="actions">
-          <label class="check">
-            <input id="schedule-enabled" type="checkbox" />
-            Run this fetch every day at the time above (India time), while this app is open
-          </label>
           <div class="fetch-wrap">
             <div class="fetch-buttons">
               <button id="fetch" type="submit">Fetch jobs</button>
